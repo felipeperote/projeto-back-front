@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Backend NestJS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gerenciador NestJS (Tasks & Sensores)</h1>
+      <span id="api-status" class="badge offline">Verificando API...</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="tasks">Tarefas (Tasks)</button>
+      <button class="tab" data-tab="sensores">Sensores</button>
+    </nav>
+
+    <!-- ABA TASKS -->
+    <section id="tab-tasks" class="tab-content active">
+      <form id="task-form" class="card form-grid">
+        <input type="hidden" id="task-id" />
+        <div>
+          <label for="task-descricao">Descrição</label>
+          <input type="text" id="task-descricao" placeholder="Ex: Calcular primos" required />
+        </div>
+        <div>
+          <label for="task-inicio">Início</label>
+          <input type="number" id="task-inicio" placeholder="Ex: 1" required />
+        </div>
+        <div>
+          <label for="task-fim">Fim</label>
+          <input type="number" id="task-fim" placeholder="Ex: 100" required />
+        </div>
+        <div id="task-extra-fields" class="extra-fields hidden">
+          <div>
+            <label for="task-status">Status</label>
+            <select id="task-status">
+              <option value="Pendente">Pendente</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Concluída">Concluída</option>
+            </select>
+          </div>
+          <div>
+            <label for="task-resultado">Resultado (números separados por vírgula)</label>
+            <input type="text" id="task-resultado" placeholder="Ex: 2, 3, 5, 7" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="task-submit-btn" class="btn primary">Criar Tarefa (POST)</button>
+          <button type="button" id="task-cancel-btn" class="btn secondary hidden">Cancelar Edição</button>
+        </div>
+      </form>
+
+      <div id="tasks-list" class="list"></div>
+    </section>
+
+    <!-- ABA SENSORES -->
+    <section id="tab-sensores" class="tab-content">
+      <form id="sensor-form" class="card form-grid">
+        <input type="hidden" id="sensor-id" />
+        <div>
+          <label for="sensor-nome">Nome do Sensor / Módulo</label>
+          <input type="text" id="sensor-nome" placeholder="Ex: Câmera Pi NoIR" required />
+        </div>
+        <div>
+          <label for="sensor-tipo">Tipo</label>
+          <input type="text" id="sensor-tipo" placeholder="Ex: Espectroscopia / IR" required />
+        </div>
+        <div>
+          <label for="sensor-pino">Pino (GPIO)</label>
+          <input type="number" id="sensor-pino" placeholder="Ex: 18" required />
+        </div>
+        <div id="sensor-extra-fields" class="extra-fields hidden">
+          <label class="checkbox-label">
+            <input type="checkbox" id="sensor-ativo" checked />
+            Sensor Ativo
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="sensor-submit-btn" class="btn primary">Criar Sensor (POST)</button>
+          <button type="button" id="sensor-cancel-btn" class="btn secondary hidden">Cancelar Edição</button>
+        </div>
+      </form>
+
+      <div id="sensores-list" class="list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
